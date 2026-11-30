@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Exact AssetClass Gilroy Font Faces (sourced from AssetClass clone assets) */
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/Gilroy-Medium.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/Gilroy-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/Gilroy-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gilroy";
+  src: url("/fonts/Gilroy-BoldItalic.woff2") format("woff2");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* AssetClass × PayPal × Paddle × Sindoor Red Design Tokens */
+:root {
+  --sindoor: #d91b1b;
+  --sindoor-hover: #b21111;
+  --sindoor-tint: #fcebeb;
+  --ac-white: #ffffff;
+  --ac-surface: #fafafa;
+  --ac-mist: #f6f7f9;
+  --ac-border: #dfe4ea;
+  --ac-card-border: #ededed;
+  --ac-body: #484a61;
+  --ac-dark: #090a0f;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-mahtim-sans), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+    letter-spacing: 0em;
+  }
+
+  body {
+    font-family: var(--font-mahtim-sans), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+    letter-spacing: 0em;
+    color: #090a0f;
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Gilroy", var(--font-mahtim-sans), "Inter", sans-serif;
+    font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+    letter-spacing: 0em;
+  }
+}
+
+.ac-display {
+  font-family: "Gilroy", var(--font-mahtim-sans), "Inter", sans-serif;
+  font-feature-settings: "blwf" 1, "cv03" 1, "cv04" 1, "cv09" 1, "cv11" 1;
+  letter-spacing: 0em;
+}
+
+.ac-mono {
+  font-family: var(--font-mahtim-mono), "Fragment Mono", monospace;
+  letter-spacing: 0em;
+}
+
+@keyframes ac-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ac-marquee-mask {
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 12.5%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 12.5%, rgba(0, 0, 0, 1) 87.5%, rgba(0, 0, 0, 0) 100%);
+}
+
+.ac-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ac-marquee 38s linear infinite;
+}
+
+.ac-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-marquee-track {
+    animation: none !important;
+  }
+}
